@@ -1,0 +1,20 @@
+# Python & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Environment & editor files
+.env
+.vscode/
+.idea/
+
+# Raw data and generated DuckDB database
+data/raw/
+data/powerplay.duckdb
+data/powerplay.duckdb.wal

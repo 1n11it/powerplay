@@ -1,0 +1,25 @@
+# Automates the pytest suite for the Powerplay cricket analytics pipeline
+# on pushes and pull requests using Python 3.13.
+
+name: tests
+
+on: [push, pull_request] # Runs on every push and pull request
+
+jobs:
+  # JOB 1: PYTEST SUITE
+  pytest:
+    runs-on: ubuntu-latest
+    steps:
+      # Check out repository code
+      - uses: actions/checkout@v4
+
+      # Set up Python runtime
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      # Install pinned dependencies from requirements.txt
+      - run: pip install -r requirements.txt
+
+      # Run unit and transformation/quality tests
+      - run: pytest
