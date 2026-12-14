@@ -6,6 +6,7 @@ dim_player, dim_match, fact_deliveries) plus reference mapping tables
 (map_team, map_venue), and idempotently loads reference and batch data.
 """
 import csv
+import pandas as pd
 from extract import create_tables, get_connection
 from transform import create_staging_tables
 
@@ -76,7 +77,7 @@ def load_reference(con):
 
 def load_marts(con, match_ids):
     """Idempotently load dim_player, dim_match, and fact_deliveries for match_ids."""
-    con.register("batch_ids", __import__("pandas").DataFrame({"match_id": match_ids}))
+    con.register("batch_ids", pd.DataFrame({"match_id": match_ids}))
 
     # Append any newly encountered players to dim_player
     con.execute("""

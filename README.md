@@ -204,6 +204,7 @@ pip install -r requirements.txt
 powerplay/
   data/raw/            Cricsheet JSON (not in git)
   data/ref/            team_map.csv, venue_map.csv
+  scripts/             data profiling and mapping validation
   src/                 extract.py, transform.py, load.py, quality.py
   sql/analytics/       the 5 queries
   tests/               pytest tests
