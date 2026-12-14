@@ -2,6 +2,12 @@
 
 Incremental ETL pipeline for IPL ball-by-ball data. Python + DuckDB, star schema, data quality checks, tests and CI.
 
+[![Tests](https://github.com/1n11it/<repo>/actions/workflows/tests.yml/badge.svg)](https://github.com/1n11it/<repo>/actions/workflows/tests.yml)
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white)
+![DuckDB](https://img.shields.io/badge/DuckDB-FFF000?style=flat&logo=duckdb&logoColor=black)
+![SQL](https://img.shields.io/badge/SQL-4479A1?style=flat&logo=postgresql&logoColor=white)
+![pytest](https://img.shields.io/badge/pytest-0A9EDC?style=flat&logo=pytest&logoColor=white)
+
 ## What it does
 
 Reads Cricsheet's IPL match files (one nested JSON per match), cleans and flattens them, loads them into a star schema in DuckDB, and answers analytical questions with SQL. Re-running the pipeline only processes new matches and never creates duplicates.
